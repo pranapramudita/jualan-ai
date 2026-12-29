@@ -1,128 +1,186 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prompt Master Pack 🌟</title>
+    <title>Atlas Prompt — 9.999+ Prompt AI UMKM</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Instrument Serif', 'serif']
+                    },
+                    colors: {
+                        bgDark: '#0A0B0E',
+                        cardDark: '#111318',
+                        accent: '#3B82F6'
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #FFF7EB; color: #1E293B; overflow-x: hidden; }
-        h1, h2, h3 { font-family: 'Fredoka', sans-serif; font-weight: 700; letter-spacing: 0.5px; }
-        .neo { border: 4px solid #1E293B; box-shadow: 8px 8px 0 #1E293B; border-radius: 32px; transition: all 0.2s ease; }
-        .neo-sm { border: 3px solid #1E293B; box-shadow: 4px 4px 0 #1E293B; border-radius: 20px; }
-        .neo-hover:hover { transform: translate(-4px, -4px); box-shadow: 12px 12px 0 #1E293B; }
-        .btn-pop { border: 4px solid #1E293B; box-shadow: 6px 6px 0 #1E293B; transition: all 0.15s ease; }
-        .btn-pop:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #1E293B; }
-        .btn-pop:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 #1E293B; }
-        .float { animation: floaty 4s ease-in-out infinite; }
-        @keyframes floaty { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+        body { background-color: #0A0B0E; color: #E5E7EB; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .grid-bg { background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 40px 40px; }
+        .glow-orb { position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, rgba(0,0,0,0) 70%); filter: blur(40px); pointer-events: none; z-index: -1; }
+
+        /* 3D Book Styling */
+        .book-scene { perspective: 1500px; width: 320px; height: 440px; }
+        .book-3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateY(-25deg) rotateX(5deg); transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+        .book-scene:hover .book-3d { transform: rotateY(0deg) rotateX(0deg) translateY(-10px); }
+        .book-cover {
+            position: absolute; inset: 0;
+            background: linear-gradient(145deg, #181B22 0%, #0D0F14 100%);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 4px 14px 14px 4px;
+            box-shadow: inset 4px 0 10px rgba(0,0,0,0.5);
+            transform: translateZ(25px);
+            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 32px;
+        }
+        .book-spine {
+            position: absolute; top: 0; left: -25px; width: 50px; height: 100%;
+            background: #14171D; border-left: 1px solid rgba(255,255,255,0.1);
+            transform: rotateY(90deg);
+        }
+        .book-pages {
+            position: absolute; top: 6px; right: -22px; width: 44px; height: calc(100% - 12px);
+            background: repeating-linear-gradient(90deg, #E5E7EB 0px, #E5E7EB 2px, #CBD5E1 2px, #CBD5E1 4px);
+            transform: rotateY(90deg);
+        }
+        .badge-glow { background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: #60A5FA; }
+        .card-atlas { background: rgba(17, 19, 24, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
+        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
     </style>
 </head>
 <body>
 
+<!-- NAV -->
+<nav class="border-b border-white/5 py-4 px-6 flex justify-between items-center sticky top-0 bg-[#0A0B0E]/80 backdrop-blur-xl z-50">
+    <div class="flex items-center gap-2 font-semibold text-white tracking-tight">
+        <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold">A</div>
+        Atlas Prompt
+    </div>
+    <a href="https://klikqris.com/p/179856271282" class="text-sm bg-white text-black font-semibold px-5 py-2.5 rounded-full hover:bg-gray-200 transition">Dapatkan E-Book</a>
+</nav>
+
 <!-- HERO -->
-<section class="min-h-screen flex flex-col justify-center items-center px-6 pt-10 relative">
-    <div class="neo-sm bg-yellow-300 px-6 py-2 rounded-full mb-6 font-extrabold text-sm flex items-center gap-2">
-        <span>🚀</span> UMKM PROMPT MASTER PACK
-    </div>
-    <h1 class="text-5xl md:text-7xl text-center leading-tight max-w-3xl mb-6">
-        Jualan Laris,<br><span class="text-pink-500 underline decoration-4">Kerja Makin Simpel!</span>
-    </h1>
-    <p class="text-center text-lg md:text-xl text-slate-600 max-w-xl mb-10 font-medium">
-        Punya asisten AI pintar 24/7 buat bikin ide konten, iklan, dan balas chat pembeli. Tanpa ribet, tinggal <b>copy-paste</b>!
-    </p>
-    
-    <!-- Ilustrasi CSS Locker -->
-    <div class="relative flex gap-4 items-end mb-12 float">
-        <div class="neo bg-pink-400 w-24 h-32 md:w-32 md:h-40 flex flex-col items-center justify-center text-white font-bold">
-            <div class="w-12 h-12 bg-white/20 rounded-xl mb-2"></div>
-            <span class="text-xs">KONTEN</span>
-        </div>
-        <div class="neo bg-amber-400 w-28 h-40 md:w-40 md:h-52 flex flex-col items-center justify-center text-slate-900 font-bold scale-105">
-            <div class="w-16 h-16 bg-white/30 rounded-xl mb-3 flex items-center justify-center text-2xl">🤖</div>
-            <span class="text-sm">AI BRAIN</span>
-        </div>
-        <div class="neo bg-emerald-400 w-24 h-32 md:w-32 md:h-40 flex flex-col items-center justify-center text-white font-bold">
-            <div class="w-12 h-12 bg-white/20 rounded-xl mb-2"></div>
-            <span class="text-xs">OMSET</span>
-        </div>
-    </div>
-
-    <a href="#beli" class="btn-pop bg-emerald-400 px-10 py-5 rounded-2xl font-extrabold text-xl inline-block">
-        LIHAT APA ISINYA 👇
-    </a>
-</section>
-
-<!-- CERITA / PAIN POINT -->
-<section class="py-20 px-6 bg-pink-100">
-    <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-        <div class="gs-reveal">
-            <span class="inline-block bg-white neo-sm px-4 py-2 font-bold text-sm mb-4">CERITA UMUM PELAKU UMKM 😩</span>
-            <h2 class="text-4xl md:text-5xl mb-6">Capek mikirin konten tiap hari?</h2>
-            <p class="text-lg text-slate-700 leading-relaxed mb-6">
-                Bangun tidur langsung stres mikirin mau posting apa hari ini. Nulis caption berjam-jam, ujung-ujungnya dilihat 10 orang. Padahal jualan harusnya bisa jalan otomatis, kan?
+<section class="relative py-20 md:py-32 px-6 grid-bg overflow-hidden">
+    <div class="glow-orb -top-20 left-1/4"></div>
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div class="space-y-8">
+            <div class="inline-flex items-center gap-2 badge-glow px-4 py-1.5 rounded-full text-xs font-medium">
+                <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                E-BOOK PDF • UPDATE EDISI 2026
+            </div>
+            <h1 class="text-5xl md:text-7xl font-serif leading-[1.05] text-white">
+                9.999+ Prompt AI untuk <span class="italic text-blue-400">UMKM</span> Meledak.
+            </h1>
+            <p class="text-gray-400 text-lg leading-relaxed max-w-lg">
+                Bukan sekadar teks. Kumpulan strategi copy-paste terstruktur dalam format PDF rapi. Dirancang khusus supaya bisnismu jalan otomatis tanpa perlu pusing mikir kata-kata.
             </p>
+            <div class="flex flex-wrap gap-4 items-center">
+                <a href="https://klikqris.com/p/179856271282" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-4 rounded-xl transition flex items-center gap-2">
+                    Download Sekarang — Rp 20.000
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <span class="text-xs text-gray-500 flex items-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> Aman via QRIS
+                </span>
+            </div>
         </div>
-        <div class="neo bg-white p-8 gs-reveal">
-            <div class="text-5xl mb-4">😵‍💫</div>
-            <div class="font-extrabold text-xl mb-2">3 Jam Cuma Buat 1 Postingan</div>
-            <p class="text-slate-600">Bayangin kalau bisa cuma 5 menit, ide kontennya udah jadi 10 siap upload.</p>
+
+        <!-- 3D BOOK -->
+        <div class="flex justify-center py-10">
+            <div class="book-scene">
+                <div class="book-3d">
+                    <div class="book-spine"></div>
+                    <div class="book-pages"></div>
+                    <div class="book-cover">
+                        <div class="space-y-4">
+                            <div class="text-xs font-mono text-blue-400 tracking-widest uppercase">Prompt Atlas Vol. 01</div>
+                            <h2 class="text-4xl font-serif text-white leading-tight">9999+ Prompt AI untuk Jualan UMKM</h2>
+                            <div class="w-12 h-0.5 bg-blue-500"></div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="text-xs font-mono text-gray-400">FORMAT PDF • COPY-PASTE READY</div>
+                            <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                                <span class="text-white font-medium text-sm">Edisi Lengkap</span>
+                                <i data-lucide="book-open" class="w-5 h-5 text-blue-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- SOLUSI -->
-<section class="py-20 px-6 bg-yellow-50">
-    <div class="max-w-5xl mx-auto text-center">
-        <span class="inline-block bg-yellow-300 neo-sm px-4 py-2 font-bold text-sm mb-4">SOLUSINYA JELAS ✨</span>
-        <h2 class="text-4xl md:text-6xl mb-12">Satu Paket, Ratusan Ide Jadi.</h2>
-        
-        <div class="grid md:grid-cols-3 gap-8 text-left">
-            <div class="neo bg-white p-8 gs-reveal neo-hover">
-                <div class="text-4xl mb-4">🎯</div>
-                <h3 class="text-2xl mb-3">100+ Prompt Iklan</h3>
-                <p class="text-slate-600">Prompt siap pakai buat Instagram, TikTok, sampai WhatsApp. Dijamin nggak kaku kayak robot!</p>
+<!-- FEATURES -->
+<section class="py-24 px-6 max-w-6xl mx-auto space-y-24">
+    <div class="fade-up space-y-6 max-w-2xl">
+        <h2 class="text-4xl md:text-5xl font-serif text-white">Bukan E-Book biasa. <br><span class="text-gray-500 italic">Ini senjata operasionalmu.</span></h2>
+        <p class="text-gray-400 text-lg">Disusun layaknya dokumentasi teknis enterprise: rapi, terstruktur, dan bisa langsung dieksekusi tanpa teori panjang lebar.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+        <div class="card-atlas p-8 rounded-2xl fade-up space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
+                <i data-lucide="layers"></i>
             </div>
-            <div class="neo bg-sky-100 p-8 gs-reveal neo-hover">
-                <div class="text-4xl mb-4">📅</div>
-                <h3 class="text-2xl mb-3">30 Hari Konten</h3>
-                <p class="text-slate-600">Kalender konten lengkap. Tinggal buka hari ini, copy, tempel di ChatGPT, beres!</p>
+            <h3 class="text-xl font-semibold text-white">9.999+ Prompt Terkurasi</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Cakupan lengkap: riset produk, pricing, script TikTok, SEO marketplace, hingga template balasan komplain pelanggan.</p>
+        </div>
+        <div class="card-atlas p-8 rounded-2xl fade-up space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
+                <i data-lucide="file-text"></i>
             </div>
-            <div class="neo bg-emerald-100 p-8 gs-reveal neo-hover">
-                <div class="text-4xl mb-4">💬</div>
-                <h3 class="text-2xl mb-3">Balas Chat Cepat</h3>
-                <p class="text-slate-600">Template jawaban CS ramah yang bikin pembeli langsung checkout tanpa ragu.</p>
+            <h3 class="text-xl font-semibold text-white">Format PDF Tertata</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Dibuka di HP atau laptop tetap enak dibaca. Diberi kategori dan daftar isi interaktif.</p>
+        </div>
+        <div class="card-atlas p-8 rounded-2xl fade-up space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
+                <i data-lucide="zap"></i>
             </div>
+            <h3 class="text-xl font-semibold text-white">Copy-Paste Instan</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Tidak perlu belajar teknis. Salin prompt-nya, masukkan ke ChatGPT atau Claude, langsung jadi.</p>
         </div>
     </div>
 </section>
 
-<!-- CTA FINAL -->
-<section id="beli" class="py-24 px-6 bg-yellow-300">
-    <div class="max-w-2xl mx-auto text-center neo bg-white p-10 md:p-16 gs-reveal">
-        <div class="text-xl font-bold text-pink-500 line-through mb-2">Harga Normal Rp 99.000</div>
-        <h2 class="text-6xl font-extrabold mb-6">Rp 20.000</h2>
-        <p class="text-lg text-slate-600 mb-8">Investasi sekali, manfaat seumur hidup buat bisnis kamu. Sekali bayar, langsung download!</p>
-        <a href="https://klikqris.com/p/179856271282" class="btn-pop bg-emerald-400 px-8 py-5 rounded-2xl font-extrabold text-xl w-full inline-block">
-            BELI SEKARANG & CUAN ⚡️
-        </a>
+<!-- PRICING -->
+<section class="py-24 px-6 bg-[#0D0F14] border-t border-white/5">
+    <div class="max-w-xl mx-auto card-atlas p-10 rounded-3xl text-center space-y-8 fade-up">
+        <div class="inline-block badge-glow px-4 py-1.5 rounded-full text-xs font-semibold">SEKALI BELI, SELAMANYA MILIKMU</div>
+        <div class="text-gray-400 line-through text-lg">Harga Normal Rp 199.000</div>
+        <div class="text-6xl font-serif text-white">Rp 20.000</div>
+        <ul class="text-left text-gray-300 space-y-4 max-w-xs mx-auto text-sm">
+            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-blue-400"></i> File PDF 9.999+ Prompt Lengkap</li>
+            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-blue-400"></i> Akses Instan Setelah Pembayaran</li>
+            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-blue-400"></i> Update Gratis Selamanya</li>
+        </ul>
+        <a href="https://klikqris.com/p/179856271282" class="block w-full bg-white text-black hover:bg-gray-200 font-bold py-4 rounded-xl transition">Bayar via QRIS Sekarang</a>
     </div>
 </section>
+
+<footer class="py-12 text-center text-xs text-gray-600 border-t border-white/5">
+    © 2026 Atlas Prompt. Built for serious UMKM owners.
+</footer>
 
 <script>
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.utils.toArray(".gs-reveal").forEach(function(elem) {
-        gsap.from(elem, {
-            y: 50,
-            opacity: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: { trigger: elem, start: "top 85%" }
-        });
+    lucide.createIcons();
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>

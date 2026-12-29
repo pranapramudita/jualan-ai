@@ -5,182 +5,130 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atlas Prompt — 9.999+ Prompt AI UMKM</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Instrument Serif', 'serif']
-                    },
-                    colors: {
-                        bgDark: '#0A0B0E',
-                        cardDark: '#111318',
-                        accent: '#3B82F6'
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body { background-color: #0A0B0E; color: #E5E7EB; font-family: 'Inter', sans-serif; overflow-x: hidden; }
         .grid-bg { background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 40px 40px; }
         .glow-orb { position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, rgba(0,0,0,0) 70%); filter: blur(40px); pointer-events: none; z-index: -1; }
-
-        /* 3D Book Styling */
-        .book-scene { perspective: 1500px; width: 320px; height: 440px; }
-        .book-3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateY(-25deg) rotateX(5deg); transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
-        .book-scene:hover .book-3d { transform: rotateY(0deg) rotateX(0deg) translateY(-10px); }
-        .book-cover {
-            position: absolute; inset: 0;
-            background: linear-gradient(145deg, #181B22 0%, #0D0F14 100%);
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 4px 14px 14px 4px;
-            box-shadow: inset 4px 0 10px rgba(0,0,0,0.5);
-            transform: translateZ(25px);
-            display: flex; flex-direction: column; justify-content: space-between;
-            padding: 32px;
-        }
-        .book-spine {
-            position: absolute; top: 0; left: -25px; width: 50px; height: 100%;
-            background: #14171D; border-left: 1px solid rgba(255,255,255,0.1);
-            transform: rotateY(90deg);
-        }
-        .book-pages {
-            position: absolute; top: 6px; right: -22px; width: 44px; height: calc(100% - 12px);
-            background: repeating-linear-gradient(90deg, #E5E7EB 0px, #E5E7EB 2px, #CBD5E1 2px, #CBD5E1 4px);
-            transform: rotateY(90deg);
-        }
-        .badge-glow { background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: #60A5FA; }
         .card-atlas { background: rgba(17, 19, 24, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
-        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        .badge-glow { background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: #60A5FA; }
     </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav class="border-b border-white/5 py-4 px-6 flex justify-between items-center sticky top-0 bg-[#0A0B0E]/80 backdrop-blur-xl z-50">
     <div class="flex items-center gap-2 font-semibold text-white tracking-tight">
         <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold">A</div>
         Atlas Prompt
     </div>
-    <a href="https://klikqris.com/p/179856271282" class="text-sm bg-white text-black font-semibold px-5 py-2.5 rounded-full hover:bg-gray-200 transition">Dapatkan E-Book</a>
+    <button onclick="startCheckout()" class="text-sm bg-white text-black font-semibold px-5 py-2.5 rounded-full hover:bg-gray-200 transition">Beli Sekarang</button>
 </nav>
 
-<!-- HERO -->
-<section class="relative py-20 md:py-32 px-6 grid-bg overflow-hidden">
-    <div class="glow-orb -top-20 left-1/4"></div>
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-        <div class="space-y-8">
-            <div class="inline-flex items-center gap-2 badge-glow px-4 py-1.5 rounded-full text-xs font-medium">
-                <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
-                E-BOOK PDF • UPDATE EDISI 2026
-            </div>
-            <h1 class="text-5xl md:text-7xl font-serif leading-[1.05] text-white">
-                9.999+ Prompt AI untuk <span class="italic text-blue-400">UMKM</span> Meledak.
-            </h1>
-            <p class="text-gray-400 text-lg leading-relaxed max-w-lg">
-                Bukan sekadar teks. Kumpulan strategi copy-paste terstruktur dalam format PDF rapi. Dirancang khusus supaya bisnismu jalan otomatis tanpa perlu pusing mikir kata-kata.
-            </p>
-            <div class="flex flex-wrap gap-4 items-center">
-                <a href="https://klikqris.com/p/179856271282" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-4 rounded-xl transition flex items-center gap-2">
-                    Download Sekarang — Rp 20.000
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </a>
-                <span class="text-xs text-gray-500 flex items-center gap-1.5">
-                    <i data-lucide="shield-check" class="w-4 h-4"></i> Aman via QRIS
-                </span>
-            </div>
+<section class="relative py-20 md:py-32 px-6 grid-bg overflow-hidden text-center">
+    <div class="glow-orb -top-20 left-1/2 -translate-x-1/2"></div>
+    <div class="max-w-3xl mx-auto space-y-8">
+        <div class="inline-flex items-center gap-2 badge-glow px-4 py-1.5 rounded-full text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+            INSTANT QRIS CHECKOUT • PDF E-BOOK
         </div>
-
-        <!-- 3D BOOK -->
-        <div class="flex justify-center py-10">
-            <div class="book-scene">
-                <div class="book-3d">
-                    <div class="book-spine"></div>
-                    <div class="book-pages"></div>
-                    <div class="book-cover">
-                        <div class="space-y-4">
-                            <div class="text-xs font-mono text-blue-400 tracking-widest uppercase">Prompt Atlas Vol. 01</div>
-                            <h2 class="text-4xl font-serif text-white leading-tight">9999+ Prompt AI untuk Jualan UMKM</h2>
-                            <div class="w-12 h-0.5 bg-blue-500"></div>
-                        </div>
-                        <div class="space-y-3">
-                            <div class="text-xs font-mono text-gray-400">FORMAT PDF • COPY-PASTE READY</div>
-                            <div class="flex justify-between items-center border-t border-white/10 pt-4">
-                                <span class="text-white font-medium text-sm">Edisi Lengkap</span>
-                                <i data-lucide="book-open" class="w-5 h-5 text-blue-400"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <h1 class="text-5xl md:text-7xl font-serif leading-[1.05] text-white">
+            9.999+ Prompt AI untuk <span class="italic text-blue-400">UMKM</span> Meledak.
+        </h1>
+        <p class="text-gray-400 text-lg leading-relaxed max-w-xl mx-auto">
+            Hanya Rp 20.000. Klik tombol di bawah untuk generate QRIS instan dan langsung download file PDF-nya.
+        </p>
+        <div>
+            <button onclick="startCheckout()" id="payBtn" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-4 rounded-xl transition flex items-center gap-2 mx-auto text-lg shadow-lg shadow-blue-600/30">
+                <i data-lucide="qr-code" class="w-5 h-5"></i>
+                Buat QRIS Pembayaran (Rp 20.000)
+            </button>
         </div>
     </div>
 </section>
 
-<!-- FEATURES -->
-<section class="py-24 px-6 max-w-6xl mx-auto space-y-24">
-    <div class="fade-up space-y-6 max-w-2xl">
-        <h2 class="text-4xl md:text-5xl font-serif text-white">Bukan E-Book biasa. <br><span class="text-gray-500 italic">Ini senjata operasionalmu.</span></h2>
-        <p class="text-gray-400 text-lg">Disusun layaknya dokumentasi teknis enterprise: rapi, terstruktur, dan bisa langsung dieksekusi tanpa teori panjang lebar.</p>
-    </div>
+<!-- MODAL QRIS -->
+<div id="qrisModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden z-50 flex items-center justify-center p-4">
+    <div class="card-atlas max-w-md w-full p-8 rounded-3xl border border-white/10 text-center relative space-y-6">
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <h3 class="text-2xl font-serif text-white">Scan QRIS untuk Bayar</h3>
+        <p class="text-sm text-gray-400">Scan pakai GoPay, OVO, Dana, BCA, atau Mobile Banking apa saja.</p>
+        
+        <div id="qrisLoading" class="py-12">
+            <div class="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <p class="text-sm text-gray-400 mt-4">Membuat tagihan QRIS...</p>
+        </div>
 
-    <div class="grid md:grid-cols-3 gap-6">
-        <div class="card-atlas p-8 rounded-2xl fade-up space-y-4">
-            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
-                <i data-lucide="layers"></i>
+        <div id="qrisContent" class="hidden space-y-4">
+            <div class="bg-white p-4 rounded-2xl inline-block">
+                <img id="qrisImg" src="" alt="QRIS" class="w-64 h-64 object-contain mx-auto">
             </div>
-            <h3 class="text-xl font-semibold text-white">9.999+ Prompt Terkurasi</h3>
-            <p class="text-gray-400 text-sm leading-relaxed">Cakupan lengkap: riset produk, pricing, script TikTok, SEO marketplace, hingga template balasan komplain pelanggan.</p>
-        </div>
-        <div class="card-atlas p-8 rounded-2xl fade-up space-y-4">
-            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
-                <i data-lucide="file-text"></i>
-            </div>
-            <h3 class="text-xl font-semibold text-white">Format PDF Tertata</h3>
-            <p class="text-gray-400 text-sm leading-relaxed">Dibuka di HP atau laptop tetap enak dibaca. Diberi kategori dan daftar isi interaktif.</p>
-        </div>
-        <div class="card-atlas p-8 rounded-2xl fade-up space-y-4">
-            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
-                <i data-lucide="zap"></i>
-            </div>
-            <h3 class="text-xl font-semibold text-white">Copy-Paste Instan</h3>
-            <p class="text-gray-400 text-sm leading-relaxed">Tidak perlu belajar teknis. Salin prompt-nya, masukkan ke ChatGPT atau Claude, langsung jadi.</p>
+            <div class="text-xs font-mono text-blue-400" id="orderIdText"></div>
+            <div class="text-sm text-gray-300 font-semibold">Total: Rp 20.000</div>
+            <div class="text-xs text-amber-400 animate-pulse">Menunggu pembayaran sukses...</div>
         </div>
     </div>
-</section>
-
-<!-- PRICING -->
-<section class="py-24 px-6 bg-[#0D0F14] border-t border-white/5">
-    <div class="max-w-xl mx-auto card-atlas p-10 rounded-3xl text-center space-y-8 fade-up">
-        <div class="inline-block badge-glow px-4 py-1.5 rounded-full text-xs font-semibold">SEKALI BELI, SELAMANYA MILIKMU</div>
-        <div class="text-gray-400 line-through text-lg">Harga Normal Rp 199.000</div>
-        <div class="text-6xl font-serif text-white">Rp 20.000</div>
-        <ul class="text-left text-gray-300 space-y-4 max-w-xs mx-auto text-sm">
-            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-blue-400"></i> File PDF 9.999+ Prompt Lengkap</li>
-            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-blue-400"></i> Akses Instan Setelah Pembayaran</li>
-            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-blue-400"></i> Update Gratis Selamanya</li>
-        </ul>
-        <a href="https://klikqris.com/p/179856271282" class="block w-full bg-white text-black hover:bg-gray-200 font-bold py-4 rounded-xl transition">Bayar via QRIS Sekarang</a>
-    </div>
-</section>
+</div>
 
 <footer class="py-12 text-center text-xs text-gray-600 border-t border-white/5">
-    © 2026 Atlas Prompt. Built for serious UMKM owners.
+    © 2026 Atlas Prompt. Instant QRIS Integration.
 </footer>
 
 <script>
     lucide.createIcons();
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    });
-    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    async function startCheckout() {
+        const modal = document.getElementById('qrisModal');
+        const loading = document.getElementById('qrisLoading');
+        const content = document.getElementById('qrisContent');
+        
+        modal.classList.remove('hidden');
+        loading.classList.remove('hidden');
+        content.classList.add('hidden');
+
+        try {
+            const res = await fetch('/api/create-order', { method: 'POST' });
+            const data = await res.json();
+            
+            if (data.status && data.data) {
+                document.getElementById('qrisImg').src = data.data.qris_url;
+                document.getElementById('orderIdText').innerText = 'Order ID: ' + data.data.order_id;
+                loading.classList.add('hidden');
+                content.classList.remove('hidden');
+                
+                // Polling status pembayaran setiap 5 detik
+                pollStatus(data.data.order_id);
+            } else {
+                alert('Gagal membuat transaksi: ' + (data.message || 'Unknown error'));
+                modal.classList.add('hidden');
+            }
+        } catch (err) {
+            alert('Terjadi kesalahan koneksi.');
+            modal.classList.add('hidden');
+        }
+    }
+
+    function closeModal() {
+        document.getElementById('qrisModal').classList.add('hidden');
+    }
+
+    async function pollStatus(orderId) {
+        const timer = setInterval(async () => {
+            try {
+                const res = await fetch(`https://klikqris.com/api/pulse/status/${orderId}`, {
+                    headers: { 'id_merchant': '179856271282', 'x-api-key': '1LPTS7TZQ8jT4R5H6bZSKxXGY31vNwbf0bmrFAit' }
+                });
+                const data = await res.json();
+                if (data.status && data.data.status === 'PAID') {
+                    clearInterval(timer);
+                    alert('Pembayaran Berhasil! Mengalihkan ke halaman download...');
+                    window.location.href = 'https://github.com/pranapramudita/jualan-ai/raw/main/README.md';
+                }
+            } catch(e) {}
+        }, 5000);
+    }
 </script>
 </body>
 </html>

@@ -5,37 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UMKM Prompt Master Pack 🚀</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body { background: #FFF6EE; color: #1E1E1E; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
-        .card { background: #FFFFFF; border: 4px solid #1E1E1E; border-radius: 28px; box-shadow: 8px 8px 0px #1E1E1E; max-width: 480px; width: 100%; padding: 40px 30px; text-align: center; position: relative; overflow: hidden; }
-        .badge { background: #FFD166; border: 3px solid #1E1E1E; padding: 6px 16px; border-radius: 50px; font-weight: 800; font-size: 14px; display: inline-block; margin-bottom: 20px; box-shadow: 3px 3px 0px #1E1E1E; }
-        h1 { font-size: 32px; font-weight: 800; line-height: 1.2; margin-bottom: 15px; color: #1E1E1E; }
-        p { font-size: 16px; color: #555; margin-bottom: 25px; line-height: 1.5; }
-        .features { text-align: left; background: #F4F1DE; border: 3px solid #1E1E1E; border-radius: 16px; padding: 20px; margin-bottom: 25px; }
-        .features li { list-style: none; margin-bottom: 10px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
-        .price { font-size: 36px; font-weight: 800; color: #EF476F; margin-bottom: 25px; }
-        .btn { background: #06D6A0; border: 4px solid #1E1E1E; border-radius: 16px; color: #1E1E1E; font-size: 18px; font-weight: 800; padding: 18px; width: 100%; text-decoration: none; display: block; box-shadow: 4px 4px 0px #1E1E1E; transition: 0.1s ease; cursor: pointer; }
-        .btn:hover { background: #05b889; transform: translate(-2px, -2px); box-shadow: 6px 6px 0px #1E1E1E; }
-        .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #1E1E1E; }
+        body { background: #FFF6EE; color: #1E1E1E; padding: 20px; overflow-x: hidden; }
+        .section { max-width: 600px; margin: 100px auto; text-align: center; }
+        .card { background: #FFFFFF; border: 4px solid #1E1E1E; border-radius: 28px; padding: 40px; box-shadow: 8px 8px 0px #1E1E1E; }
+        h1 { font-size: 40px; font-weight: 800; margin-bottom: 20px; }
+        .btn { background: #06D6A0; border: 4px solid #1E1E1E; border-radius: 16px; color: #1E1E1E; font-size: 18px; font-weight: 800; padding: 20px; display: block; text-decoration: none; box-shadow: 4px 4px 0px #1E1E1E; transition: 0.2s; }
+        .btn:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0px #1E1E1E; }
+        .story-img { width: 100%; border-radius: 20px; margin-bottom: 20px; border: 3px solid #1E1E1E; }
     </style>
 </head>
 <body>
-    <div class="card">
-        <div class="badge">✨ KHUSUS PEMULA & UMKM</div>
-        <h1>UMKM Prompt Master Pack</h1>
-        <p>Bikin konten, balas chat, dan naikin omset jualan tinggal <i>copy-paste</i> pakai AI. Gak perlu ribet mikir!</p>
-        
-        <ul class="features">
-            <li>🎯 100+ Prompt Iklan & IG Reels</li>
-            <li>📅 Ide Konten 30 Hari Auto-Jalan</li>
-            <li>💬 Template Chat CS Ramah Pembeli</li>
-        </ul>
 
-        <div class="price">Rp 20.000</div>
-        
-        <a href="https://klikqris.com/p/179856271282" class="btn">AMBIL SEKARANG ⚡️</a>
+    <div class="section" data-aos="fade-up">
+        <div class="card">
+            <h1>Jualan Capek? 😩</h1>
+            <p>Bikin konten, balas chat, edit iklan... seharian cuma buat 1 jualan? Kamu gak sendirian.</p>
+        </div>
     </div>
+
+    <div class="section" data-aos="fade-up" data-aos-delay="200">
+        <div class="card">
+            <h1>Solusinya: AI Magic! ✨</h1>
+            <p>Kenalin: <b>UMKM Prompt Master Pack</b>. Tinggal copy-paste, seolah-olah punya asisten pinter 24/7!</p>
+        </div>
+    </div>
+
+    <div class="section" data-aos="zoom-in" data-aos-delay="300">
+        <div class="card" style="background: #EF476F; color: white;">
+            <h1 style="color: white;">Rp 20.000 Aja!</h1>
+            <p style="color: white;">Bisa bikin omset naik jutaan. Worth it?</p>
+            <a href="https://klikqris.com/p/179856271282" class="btn" style="background: #FFD166;">AMBIL SEKARANG ⚡️</a>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ duration: 1000, once: true });</script>
 </body>
-</html>
 </html>

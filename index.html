@@ -3,45 +3,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UMKM Prompt Master Pack 🚀</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <title>Prompt Master Pack 🌟</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body { background: #FFF6EE; color: #1E1E1E; padding: 20px; overflow-x: hidden; }
-        .section { max-width: 600px; margin: 100px auto; text-align: center; }
-        .card { background: #FFFFFF; border: 4px solid #1E1E1E; border-radius: 28px; padding: 40px; box-shadow: 8px 8px 0px #1E1E1E; }
-        h1 { font-size: 40px; font-weight: 800; margin-bottom: 20px; }
-        .btn { background: #06D6A0; border: 4px solid #1E1E1E; border-radius: 16px; color: #1E1E1E; font-size: 18px; font-weight: 800; padding: 20px; display: block; text-decoration: none; box-shadow: 4px 4px 0px #1E1E1E; transition: 0.2s; }
-        .btn:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0px #1E1E1E; }
-        .story-img { width: 100%; border-radius: 20px; margin-bottom: 20px; border: 3px solid #1E1E1E; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #FFF7EB; color: #1E293B; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; font-weight: 700; letter-spacing: 0.5px; }
+        .neo { border: 4px solid #1E293B; box-shadow: 8px 8px 0 #1E293B; border-radius: 32px; transition: all 0.2s ease; }
+        .neo-sm { border: 3px solid #1E293B; box-shadow: 4px 4px 0 #1E293B; border-radius: 20px; }
+        .neo-hover:hover { transform: translate(-4px, -4px); box-shadow: 12px 12px 0 #1E293B; }
+        .btn-pop { border: 4px solid #1E293B; box-shadow: 6px 6px 0 #1E293B; transition: all 0.15s ease; }
+        .btn-pop:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #1E293B; }
+        .btn-pop:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 #1E293B; }
+        .float { animation: floaty 4s ease-in-out infinite; }
+        @keyframes floaty { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
     </style>
 </head>
 <body>
 
-    <div class="section" data-aos="fade-up">
-        <div class="card">
-            <h1>Jualan Capek? 😩</h1>
-            <p>Bikin konten, balas chat, edit iklan... seharian cuma buat 1 jualan? Kamu gak sendirian.</p>
+<!-- HERO -->
+<section class="min-h-screen flex flex-col justify-center items-center px-6 pt-10 relative">
+    <div class="neo-sm bg-yellow-300 px-6 py-2 rounded-full mb-6 font-extrabold text-sm flex items-center gap-2">
+        <span>🚀</span> UMKM PROMPT MASTER PACK
+    </div>
+    <h1 class="text-5xl md:text-7xl text-center leading-tight max-w-3xl mb-6">
+        Jualan Laris,<br><span class="text-pink-500 underline decoration-4">Kerja Makin Simpel!</span>
+    </h1>
+    <p class="text-center text-lg md:text-xl text-slate-600 max-w-xl mb-10 font-medium">
+        Punya asisten AI pintar 24/7 buat bikin ide konten, iklan, dan balas chat pembeli. Tanpa ribet, tinggal <b>copy-paste</b>!
+    </p>
+    
+    <!-- Ilustrasi CSS Locker -->
+    <div class="relative flex gap-4 items-end mb-12 float">
+        <div class="neo bg-pink-400 w-24 h-32 md:w-32 md:h-40 flex flex-col items-center justify-center text-white font-bold">
+            <div class="w-12 h-12 bg-white/20 rounded-xl mb-2"></div>
+            <span class="text-xs">KONTEN</span>
+        </div>
+        <div class="neo bg-amber-400 w-28 h-40 md:w-40 md:h-52 flex flex-col items-center justify-center text-slate-900 font-bold scale-105">
+            <div class="w-16 h-16 bg-white/30 rounded-xl mb-3 flex items-center justify-center text-2xl">🤖</div>
+            <span class="text-sm">AI BRAIN</span>
+        </div>
+        <div class="neo bg-emerald-400 w-24 h-32 md:w-32 md:h-40 flex flex-col items-center justify-center text-white font-bold">
+            <div class="w-12 h-12 bg-white/20 rounded-xl mb-2"></div>
+            <span class="text-xs">OMSET</span>
         </div>
     </div>
 
-    <div class="section" data-aos="fade-up" data-aos-delay="200">
-        <div class="card">
-            <h1>Solusinya: AI Magic! ✨</h1>
-            <p>Kenalin: <b>UMKM Prompt Master Pack</b>. Tinggal copy-paste, seolah-olah punya asisten pinter 24/7!</p>
+    <a href="#beli" class="btn-pop bg-emerald-400 px-10 py-5 rounded-2xl font-extrabold text-xl inline-block">
+        LIHAT APA ISINYA 👇
+    </a>
+</section>
+
+<!-- CERITA / PAIN POINT -->
+<section class="py-20 px-6 bg-pink-100">
+    <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div class="gs-reveal">
+            <span class="inline-block bg-white neo-sm px-4 py-2 font-bold text-sm mb-4">CERITA UMUM PELAKU UMKM 😩</span>
+            <h2 class="text-4xl md:text-5xl mb-6">Capek mikirin konten tiap hari?</h2>
+            <p class="text-lg text-slate-700 leading-relaxed mb-6">
+                Bangun tidur langsung stres mikirin mau posting apa hari ini. Nulis caption berjam-jam, ujung-ujungnya dilihat 10 orang. Padahal jualan harusnya bisa jalan otomatis, kan?
+            </p>
+        </div>
+        <div class="neo bg-white p-8 gs-reveal">
+            <div class="text-5xl mb-4">😵‍💫</div>
+            <div class="font-extrabold text-xl mb-2">3 Jam Cuma Buat 1 Postingan</div>
+            <p class="text-slate-600">Bayangin kalau bisa cuma 5 menit, ide kontennya udah jadi 10 siap upload.</p>
         </div>
     </div>
+</section>
 
-    <div class="section" data-aos="zoom-in" data-aos-delay="300">
-        <div class="card" style="background: #EF476F; color: white;">
-            <h1 style="color: white;">Rp 20.000 Aja!</h1>
-            <p style="color: white;">Bisa bikin omset naik jutaan. Worth it?</p>
-            <a href="https://klikqris.com/p/179856271282" class="btn" style="background: #FFD166;">AMBIL SEKARANG ⚡️</a>
+<!-- SOLUSI -->
+<section class="py-20 px-6 bg-yellow-50">
+    <div class="max-w-5xl mx-auto text-center">
+        <span class="inline-block bg-yellow-300 neo-sm px-4 py-2 font-bold text-sm mb-4">SOLUSINYA JELAS ✨</span>
+        <h2 class="text-4xl md:text-6xl mb-12">Satu Paket, Ratusan Ide Jadi.</h2>
+        
+        <div class="grid md:grid-cols-3 gap-8 text-left">
+            <div class="neo bg-white p-8 gs-reveal neo-hover">
+                <div class="text-4xl mb-4">🎯</div>
+                <h3 class="text-2xl mb-3">100+ Prompt Iklan</h3>
+                <p class="text-slate-600">Prompt siap pakai buat Instagram, TikTok, sampai WhatsApp. Dijamin nggak kaku kayak robot!</p>
+            </div>
+            <div class="neo bg-sky-100 p-8 gs-reveal neo-hover">
+                <div class="text-4xl mb-4">📅</div>
+                <h3 class="text-2xl mb-3">30 Hari Konten</h3>
+                <p class="text-slate-600">Kalender konten lengkap. Tinggal buka hari ini, copy, tempel di ChatGPT, beres!</p>
+            </div>
+            <div class="neo bg-emerald-100 p-8 gs-reveal neo-hover">
+                <div class="text-4xl mb-4">💬</div>
+                <h3 class="text-2xl mb-3">Balas Chat Cepat</h3>
+                <p class="text-slate-600">Template jawaban CS ramah yang bikin pembeli langsung checkout tanpa ragu.</p>
+            </div>
         </div>
     </div>
+</section>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>AOS.init({ duration: 1000, once: true });</script>
+<!-- CTA FINAL -->
+<section id="beli" class="py-24 px-6 bg-yellow-300">
+    <div class="max-w-2xl mx-auto text-center neo bg-white p-10 md:p-16 gs-reveal">
+        <div class="text-xl font-bold text-pink-500 line-through mb-2">Harga Normal Rp 99.000</div>
+        <h2 class="text-6xl font-extrabold mb-6">Rp 20.000</h2>
+        <p class="text-lg text-slate-600 mb-8">Investasi sekali, manfaat seumur hidup buat bisnis kamu. Sekali bayar, langsung download!</p>
+        <a href="https://klikqris.com/p/179856271282" class="btn-pop bg-emerald-400 px-8 py-5 rounded-2xl font-extrabold text-xl w-full inline-block">
+            BELI SEKARANG & CUAN ⚡️
+        </a>
+    </div>
+</section>
+
+<script>
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray(".gs-reveal").forEach(function(elem) {
+        gsap.from(elem, {
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            scrollTrigger: { trigger: elem, start: "top 85%" }
+        });
+    });
+</script>
 </body>
 </html>

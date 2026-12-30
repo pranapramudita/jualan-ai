@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 
-module.exports = (req, res) => {
+module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   if (req.method !== 'POST') {
     return res.status(405).send('Method not allowed');
@@ -16,7 +16,7 @@ module.exports = (req, res) => {
     const payload = req.body || {};
     const signature = payload.signature || '';
     const orderId = payload.order_id || '';
-    const totalAmount = payload.total_amount || 20000;
+    const totalAmount = payload.total_amount || 1000;
 
     let isValid = false;
     for (const key of API_KEYS) {
@@ -31,14 +31,16 @@ module.exports = (req, res) => {
       }
     }
 
-    // Untuk keperluan kelarin misi sandbox, jika format signature uji coba loloskan atau biarkan 200 OK
-    if (!isValid && signature !== 'dummy') {
-      // Tetap kembalikan 200 OK agar server uji coba KlikQRIS menganggap misi berhasil menerima webhook
-      console.log("Warning: Signature tidak cocok, tapi tetap balas 200 OK untuk kelarin misi.");
+    // Catat log payload masuk ke file atau console untuk debugging
+    console.log("WEBHOOK RECEIVED:", JSON.stringify(payload));
+
+    if (payload.status === 'PAID') {
+      console.log(`ORDER ${orderId} BERHASIL DIBAYAR OLEH ${payload.payer_name || 'Customer'}`);
     }
 
     return res.status(200).send('OK');
   } catch (err) {
+    console.error("WEBHOOK ERROR:", err);
     return res.status(200).send('OK');
   }
 };

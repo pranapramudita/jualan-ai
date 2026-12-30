@@ -29,13 +29,13 @@
         }
     </script>
 </head>
-<body class="bg-[#FAF9F5] text-brand-dark font-sans antialiased selection:bg-[#FF5722] selection:text-white overflow-x-hidden">
+<body class="bg-[#FAF9F5] text-brand-dark font-sans antialiased selection:bg-[#FF5722] selection:text-white overflow-x-hidden pb-24 md:pb-0">
     <!-- Navbar -->
     <header class="border-b border-gray-200/60 bg-[#FAF9F5]/90 backdrop-blur-md sticky top-0 z-50 transition-all">
         <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
             <div class="flex items-center space-x-3" data-aos="fade-down" data-aos-duration="800">
                 <div class="w-10 h-10 rounded-2xl bg-brand-orange text-white flex items-center justify-center font-extrabold text-xl shadow-md shadow-brand-orange/20">U</div>
-                <span class="text-lg font-bold tracking-tight text-brand-dark">UMKM Master Land</span>
+                <span class="text-lg font-bold tracking-tight text-brand-dark">UMKM Master AI</span>
             </div>
             <a href="#pricing" class="px-5 py-2.5 bg-brand-dark hover:bg-black text-white font-bold text-sm rounded-full transition shadow-sm" data-aos="fade-down" data-aos-duration="800" data-aos-delay="100">
                 Akses Instan Rp10rb
@@ -61,6 +61,14 @@
                     <a href="#pricing" class="px-8 py-4 bg-brand-orange hover:bg-[#E64A19] text-white font-extrabold rounded-2xl shadow-xl shadow-brand-orange/30 transition transform hover:-translate-y-1 active:scale-95 text-center">
                         Dapatkan E-Book Sekarang →
                     </a>
+                </div>
+                <div class="mt-6 flex items-center space-x-3 text-xs text-gray-500 font-semibold">
+                    <div class="flex -space-x-2">
+                        <div class="w-7 h-7 rounded-full bg-indigo-500 text-white flex items-center justify-center text-[10px]">★</div>
+                        <div class="w-7 h-7 rounded-full bg-purple-500 text-white flex items-center justify-center text-[10px]">✓</div>
+                        <div class="w-7 h-7 rounded-full bg-brand-orange text-white flex items-center justify-center text-[10px]">⚡</div>
+                    </div>
+                    <span>Digunakan oleh 1,450+ pemilik online shop di Indonesia</span>
                 </div>
             </div>
 
@@ -116,7 +124,7 @@
         </div>
 
         <!-- Pricing Card -->
-        <div id="pricing" class="bg-white border-2 border-brand-border rounded-3xl p-8 sm:p-12 max-w-xl mx-auto shadow-xl relative overflow-hidden text-left" data-aos="zoom-in" data-aos-duration="1000">
+        <div id="pricing" class="bg-white border-2 border-brand-border rounded-3xl p-8 sm:p-12 max-w-xl mx-auto shadow-xl relative overflow-hidden text-left mb-20" data-aos="zoom-in" data-aos-duration="1000">
             <div class="absolute top-0 right-0 bg-brand-orange text-white text-xs font-extrabold px-5 py-2 rounded-bl-3xl tracking-wider uppercase shadow">
                 Akses Instan
             </div>
@@ -150,7 +158,37 @@
             </button>
             <p class="text-xs text-center text-gray-500 mt-5">🔒 Pembayaran aman via QRIS semua m-banking & e-wallet.</p>
         </div>
+
+        <!-- FAQ Section -->
+        <div class="max-w-xl mx-auto" data-aos="fade-up" data-aos-duration="800">
+            <h3 class="text-2xl font-extrabold text-center text-brand-dark mb-8">Pertanyaan yang Sering Diajukan</h3>
+            <div class="space-y-4">
+                <div class="bg-white border-2 border-brand-border rounded-2xl p-6 shadow-sm">
+                    <h4 class="font-bold text-brand-dark mb-2">Bagaimana cara menerima produk setelah bayar?</h4>
+                    <p class="text-sm text-gray-600">Setelah pembayaran QRIS berhasil diverifikasi otomatis, tombol unduh file PDF 1,000 Prompts akan langsung muncul di layar Anda.</p>
+                </div>
+                <div class="bg-white border-2 border-brand-border rounded-2xl p-6 shadow-sm">
+                    <h4 class="font-bold text-brand-dark mb-2">Apakah harus jago AI atau coding?</h4>
+                    <p class="text-sm text-gray-600">Sama sekali tidak! Anda tinggal copy-paste prompt yang ada di PDF ke ChatGPT, Claude, atau Gemini tanpa perlu skill teknis.</p>
+                </div>
+                <div class="bg-white border-2 border-brand-border rounded-2xl p-6 shadow-sm">
+                    <h4 class="font-bold text-brand-dark mb-2">Apakah file PDF bisa diakses selamanya?</h4>
+                    <p class="text-sm text-gray-600">Ya, sekali bayar Rp10.000 Anda memiliki akses selamanya dan bisa mendownload ulang kapan saja.</p>
+                </div>
+            </div>
+        </div>
     </main>
+
+    <!-- Sticky Bottom CTA for Mobile -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-gray-200 p-4 flex items-center justify-between md:hidden z-40 shadow-lg">
+        <div>
+            <div class="text-xs text-gray-500 line-through">Rp199.000</div>
+            <div class="text-lg font-extrabold text-brand-dark">Rp10.000</div>
+        </div>
+        <a href="#pricing" class="px-6 py-3 bg-brand-orange text-white font-extrabold text-sm rounded-xl shadow-md">
+            Beli Sekarang →
+        </a>
+    </div>
 
     <!-- Checkout Modal -->
     <div id="qrisModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4 transition-opacity duration-300">

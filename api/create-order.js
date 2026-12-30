@@ -19,34 +19,20 @@ module.exports = async (req, res) => {
     callback_url: 'https://jualan-clone.vercel.app/api/webhook'
   };
 
-  // Coba endpoint sandbox otomatis jika live belum aktif
-  const endpoints = [
-    'https://klikqris.com/api/pulse/create',
-    'https://klikqris.com/api/pulse/sandbox/create'
-  ];
+  try {
+    const response = await fetch('https://klikqris.com/api/pulse/create', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'id_merchant': MERCHANT_ID,
+        'x-api-key': API_KEY
+      },
+      body: JSON.stringify(payload)
+    });
 
-  for (const url of endpoints) {
-    try {
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'id_merchant': MERCHANT_ID,
-          'x-api-key': API_KEY
-        },
-        body: JSON.stringify(payload)
-      });
-
-      const data = await response.json();
-      if (data.status) {
-        return res.status(200).json(data);
-      } else if (url === endpoints[endpoints.length - 1]) {
-        return res.status(200).json(data);
-      }
-    } catch (err) {
-      if (url === endpoints[endpoints.length - 1]) {
-        return res.status(500).json({ status: false, message: err.message });
-      }
-    }
+    const data = await response.json();
+    return res.status(200).json(data);
+  } catch (err) {
+    return res.status(500).json({ status: false, message: err.message });
   }
 };

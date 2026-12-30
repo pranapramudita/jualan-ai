@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 
 module.exports = (req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
   if (req.method !== 'POST') {
     return res.status(405).send('Method not allowed');
   }
@@ -13,7 +14,6 @@ module.exports = (req, res) => {
   const orderId = payload.order_id || '';
   const totalAmount = payload.total_amount || 20000;
 
-  // Verifikasi signature sesuai dokumentasi KlikQRIS
   const expectedSig = crypto
     .createHmac('sha256', API_KEY)
     .update(`${MERCHANT_ID}|${orderId}|${parseInt(totalAmount)}`)
@@ -24,7 +24,6 @@ module.exports = (req, res) => {
   }
 
   if (payload.status === 'PAID') {
-    // Pembayaran sukses, catat di database / log
     console.log(`Order ${orderId} lunas! Payer: ${payload.payer_name}`);
   }
 

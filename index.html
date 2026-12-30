@@ -94,7 +94,6 @@
 
             <!-- Visual Buku / Card Mockup with Star of the Show & Glassmorphism -->
             <div class="flex justify-center relative" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-                <!-- Abstract Gradient Glow (Star of the Show Background) -->
                 <div class="absolute -inset-4 bg-gradient-to-r from-brand-orange/30 to-purple-500/20 rounded-3xl blur-2xl -z-10 opacity-70 animate-pulse"></div>
 
                 <div class="w-72 sm:w-80 h-[420px] bg-gradient-to-br from-brand-dark via-gray-900 to-black border-4 border-white/15 rounded-3xl shadow-2xl p-8 flex flex-col justify-between relative animate-float transform hover:rotate-1 transition-transform duration-500 backdrop-blur-xl">
@@ -142,6 +141,51 @@
                     <div class="w-12 h-12 rounded-2xl bg-brand-accent text-brand-orange flex items-center justify-center font-extrabold text-xl mb-6 shadow-inner">3</div>
                     <h3 class="text-brand-dark font-bold text-xl mb-3">Omset Melejit</h3>
                     <p class="text-gray-600 text-sm leading-relaxed opacity-80">Hasil copywriting, skrip iklan, dan balasan chat siap pakai dalam detik untuk melipatgandakan penjualan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Showcase: Contoh Prompt & Hasil AI -->
+        <div class="mb-20" data-aos="fade-up" data-aos-duration="800">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <span class="text-xs font-bold px-3 py-1 bg-brand-accent text-brand-orange rounded-full">Intip Isi Produk</span>
+                <h2 class="text-3xl font-extrabold text-brand-dark mt-2 mb-3">Contoh Prompt & Hasil Nyata</h2>
+                <p class="text-gray-600 text-sm font-medium opacity-70">Beginilah cara kerja prompt di dalam PDF kami untuk mendongkrak penjualan olshop Anda.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white border-2 border-brand-border rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold px-3 py-1 bg-gray-100 text-gray-700 rounded-full">Kategori: Skincare / Beauty</span>
+                            <span class="text-xs text-brand-orange font-bold">Prompt #042</span>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-200 p-4 rounded-2xl mb-4 text-xs font-mono text-gray-700">
+                            "Bertindaklah sebagai Expert Copywriter Skincare. Buatkan 3 variasi hook video TikTok berdurasi 5 detik untuk produk Serum Acne yang bikin penonton langsung berhenti scroll..."
+                        </div>
+                    </div>
+                    <div class="bg-brand-accent/50 border border-brand-orange/20 p-4 rounded-2xl text-xs text-gray-800">
+                        <span class="font-bold text-brand-orange block mb-1">⚡ Hasil AI Instan:</span>
+                        "1. 'Muka jerawatan parah tapi males skincare-an ribet? Cuma 7 hari pakai serum ini, beruntusan langsung rata!' (Visual: Close up tekstur serum cair)."
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white border-2 border-brand-border rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold px-3 py-1 bg-gray-100 text-gray-700 rounded-full">Kategori: F&B / Kuliner</span>
+                            <span class="text-xs text-brand-orange font-bold">Prompt #118</span>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-200 p-4 rounded-2xl mb-4 text-xs font-mono text-gray-700">
+                            "Bertindaklah sebagai CS Profesional Kuliner. Buatkan balasan chat WhatsApp yang ramah, persuasif, dan mendesak untuk pembeli yang tanya harga tapi belum transfer..."
+                        </div>
+                    </div>
+                    <div class="bg-brand-accent/50 border border-brand-orange/20 p-4 rounded-2xl text-xs text-gray-800">
+                        <span class="font-bold text-brand-orange block mb-1">⚡ Hasil AI Instan:</span>
+                        "Halo Kak! Untuk paket kuliner hari ini sisa 3 porsi lagi karena antrian gofood padat. Mau saya amankan sekarang sebelum kehabisan slot bonus minumnya Kak? 😊"
+                    </div>
                 </div>
             </div>
         </div>
@@ -310,20 +354,16 @@
             if (checkInterval) clearInterval(checkInterval);
             checkInterval = setInterval(async () => {
                 try {
-                    const res = await refetchStatus(orderId);
+                    const res = await fetch(`/api/status/check?order_id=${orderId}`);
+                    const data = await res.json();
+                    if (data.status === 'PAID') {
+                        clearInterval(checkInterval);
+                        document.getElementById('qrisModal').classList.add('hidden');
+                        document.getElementById('successModal').classList.remove('hidden');
+                        document.getElementById('successModal').classList.add('flex');
+                    }
                 } catch (e) {}
             }, 3000);
-        }
-
-        async function refetchStatus(orderId) {
-            const res = await fetch(`/api/status/check?order_id=${orderId}`);
-            const data = await res.json();
-            if (data.status === 'PAID') {
-                clearInterval(checkInterval);
-                document.getElementById('qrisModal').classList.add('hidden');
-                document.getElementById('successModal').classList.remove('hidden');
-                document.getElementById('successModal').classList.add('flex');
-            }
         }
     </script>
 </body>

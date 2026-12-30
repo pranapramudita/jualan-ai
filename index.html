@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UMKM Prompt Master Pack - 1,000+ AI Prompts Bisnis</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -27,15 +29,15 @@
         }
     </script>
 </head>
-<body class="bg-[#FAF9F5] text-brand-dark font-sans antialiased selection:bg-[#FF5722] selection:text-white">
+<body class="bg-[#FAF9F5] text-brand-dark font-sans antialiased selection:bg-[#FF5722] selection:text-white overflow-x-hidden">
     <!-- Navbar -->
-    <header class="border-b border-gray-200/60 bg-[#FAF9F5]/90 backdrop-blur-md sticky top-0 z-50">
+    <header class="border-b border-gray-200/60 bg-[#FAF9F5]/90 backdrop-blur-md sticky top-0 z-50 transition-all">
         <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
+            <div class="flex items-center space-x-3" data-aos="fade-down" data-aos-duration="800">
                 <div class="w-10 h-10 rounded-2xl bg-brand-orange text-white flex items-center justify-center font-extrabold text-xl shadow-md shadow-brand-orange/20">U</div>
                 <span class="text-lg font-bold tracking-tight text-brand-dark">UMKM Master Land</span>
             </div>
-            <a href="#pricing" class="px-5 py-2.5 bg-brand-dark hover:bg-black text-white font-bold text-sm rounded-full transition shadow-sm">
+            <a href="#pricing" class="px-5 py-2.5 bg-brand-dark hover:bg-black text-white font-bold text-sm rounded-full transition shadow-sm" data-aos="fade-down" data-aos-duration="800" data-aos-delay="100">
                 Akses Instan Rp10rb
             </a>
         </div>
@@ -44,7 +46,7 @@
     <!-- Hero Section -->
     <main class="max-w-5xl mx-auto px-6 py-16">
         <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
-            <div>
+            <div data-aos="fade-right" data-aos-duration="1000">
                 <div class="inline-flex items-center space-x-2 mb-6 px-4 py-2 bg-brand-accent border border-brand-orange/20 rounded-full text-brand-orange text-xs font-bold tracking-wide">
                     <span>🔥 RAHASIA OMSET 10X LIPAT UNTUK UMKM</span>
                 </div>
@@ -56,15 +58,15 @@
                     Bikin iklan TikTok/Meta, balas chat pembeli cerewet, dan susun strategi diskon instan tanpa perlu sewa agency mahal. Cukup copy-paste ke ChatGPT!
                 </p>
                 <div class="flex items-center space-x-4">
-                    <a href="#pricing" class="px-8 py-4 bg-brand-orange hover:bg-[#E64A19] text-white font-extrabold rounded-2xl shadow-xl shadow-brand-orange/30 transition transform active:scale-95 text-center">
+                    <a href="#pricing" class="px-8 py-4 bg-brand-orange hover:bg-[#E64A19] text-white font-extrabold rounded-2xl shadow-xl shadow-brand-orange/30 transition transform hover:-translate-y-1 active:scale-95 text-center">
                         Dapatkan E-Book Sekarang →
                     </a>
                 </div>
             </div>
 
             <!-- Visual Buku / Card Mockup -->
-            <div class="flex justify-center">
-                <div class="w-72 sm:w-80 h-[420px] bg-gradient-to-br from-brand-dark via-gray-900 to-black border-4 border-white/10 rounded-3xl shadow-2xl p-8 flex flex-col justify-between relative transform rotate-1 hover:rotate-0 transition-transform duration-300">
+            <div class="flex justify-center" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <div class="w-72 sm:w-80 h-[420px] bg-gradient-to-br from-brand-dark via-gray-900 to-black border-4 border-white/10 rounded-3xl shadow-2xl p-8 flex flex-col justify-between relative transform hover:rotate-1 transition-transform duration-500">
                     <div class="absolute -top-3 right-6 bg-brand-orange text-white text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow">
                         Bestseller v2.0
                     </div>
@@ -88,24 +90,24 @@
             </div>
         </div>
 
-        <!-- 3-Step Interactive Cards (Lockerland Inspired Style) -->
+        <!-- 3-Step Interactive Cards -->
         <div class="mb-20">
-            <div class="text-center max-w-xl mx-auto mb-12">
+            <div class="text-center max-w-xl mx-auto mb-12" data-aos="fade-up" data-aos-duration="800">
                 <h2 class="text-3xl font-extrabold text-brand-dark mb-3">Cara Kerja Sangat Simpel</h2>
                 <p class="text-gray-600 text-sm font-medium">Hanya butuh 3 langkah mudah untuk mendongkrak penjualan toko online Anda hari ini.</p>
             </div>
             <div class="grid md:grid-cols-3 gap-6">
-                <div class="bg-white border-2 border-brand-border rounded-3xl p-8 shadow-sm hover:shadow-md transition relative group">
+                <div class="bg-white border-2 border-brand-border rounded-3xl p-8 shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-2 duration-300" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
                     <div class="w-12 h-12 rounded-2xl bg-brand-accent text-brand-orange flex items-center justify-center font-extrabold text-xl mb-6">1</div>
                     <h3 class="text-brand-dark font-bold text-xl mb-3">Pilih Niche Bisnis</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">Buka PDF, lalu pilih kategori prompt yang sesuai dengan produk Anda (Kuliner, Fashion, Skincare, dll).</p>
                 </div>
-                <div class="bg-white border-2 border-brand-border rounded-3xl p-8 shadow-sm hover:shadow-md transition relative group">
+                <div class="bg-white border-2 border-brand-border rounded-3xl p-8 shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-2 duration-300" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
                     <div class="w-12 h-12 rounded-2xl bg-brand-accent text-brand-orange flex items-center justify-center font-extrabold text-xl mb-6">2</div>
                     <h3 class="text-brand-dark font-bold text-xl mb-3">Salin & Tempel (AI)</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">Copy prompt siap pakai dari dalam dokumen, lalu paste langsung ke ChatGPT, Claude, atau Gemini.</p>
                 </div>
-                <div class="bg-white border-2 border-brand-border rounded-3xl p-8 shadow-sm hover:shadow-md transition relative group">
+                <div class="bg-white border-2 border-brand-border rounded-3xl p-8 shadow-sm hover:shadow-lg transition-all transform hover:-translate-y-2 duration-300" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
                     <div class="w-12 h-12 rounded-2xl bg-brand-accent text-brand-orange flex items-center justify-center font-extrabold text-xl mb-6">3</div>
                     <h3 class="text-brand-dark font-bold text-xl mb-3">Omset Melejit</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">Hasil copywriting, skrip iklan, dan balasan chat siap pakai dalam detik untuk melipatgandakan penjualan.</p>
@@ -114,7 +116,7 @@
         </div>
 
         <!-- Pricing Card -->
-        <div id="pricing" class="bg-white border-2 border-brand-border rounded-3xl p-8 sm:p-12 max-w-xl mx-auto shadow-xl relative overflow-hidden text-left">
+        <div id="pricing" class="bg-white border-2 border-brand-border rounded-3xl p-8 sm:p-12 max-w-xl mx-auto shadow-xl relative overflow-hidden text-left" data-aos="zoom-in" data-aos-duration="1000">
             <div class="absolute top-0 right-0 bg-brand-orange text-white text-xs font-extrabold px-5 py-2 rounded-bl-3xl tracking-wider uppercase shadow">
                 Akses Instan
             </div>
@@ -143,7 +145,7 @@
                 </div>
             </div>
 
-            <button onclick="openCheckout()" class="w-full py-5 bg-brand-orange hover:bg-[#E64A19] text-white font-extrabold rounded-2xl shadow-xl shadow-brand-orange/30 transition-all transform active:scale-[0.98] cursor-pointer text-center text-base">
+            <button onclick="openCheckout()" class="w-full py-5 bg-brand-orange hover:bg-[#E64A19] text-white font-extrabold rounded-2xl shadow-xl shadow-brand-orange/30 transition-all transform hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer text-center text-base">
                 Beli Sekarang & Download PDF (Rp10.000)
             </button>
             <p class="text-xs text-center text-gray-500 mt-5">🔒 Pembayaran aman via QRIS semua m-banking & e-wallet.</p>
@@ -197,7 +199,15 @@
         &copy; 2026 UMKM Master AI. All rights reserved.
     </footer>
 
+    <!-- AOS Animation Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
+        AOS.init({
+            once: true,
+            offset: 50,
+            easing: 'ease-out-cubic'
+        });
+
         let checkInterval = null;
 
         async function openCheckout() {
@@ -239,7 +249,7 @@
             if (checkInterval) clearInterval(checkInterval);
             checkInterval = setInterval(async () => {
                 try {
-                    const res = namespaceCheck = await fetch(`/api/status/check?order_id=${orderId}`);
+                    const res = await fetch(`/api/status/check?order_id=${orderId}`);
                     const data = await res.json();
                     if (data.status === 'PAID') {
                         clearInterval(checkInterval);

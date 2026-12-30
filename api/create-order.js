@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
   const payload = {
     order_id: orderId,
     id_merchant: MERCHANT_ID,
-    amount: 20000,
+    amount: 500, // Harga uji coba Rp500
     keterangan: 'Pembayaran UMKM Prompt Master Pack',
     callback_url: 'https://jualan-clone.vercel.app/api/webhook'
   };

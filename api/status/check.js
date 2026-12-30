@@ -10,31 +10,19 @@ module.exports = async (req, res) => {
   const MERCHANT_ID = "179856271282";
 
   try {
-    // Cek status langsung ke API KlikQRIS (Live & Sandbox fallback)
-    const endpoints = [
-      `https://klikqris.com/api/pulse/status/${orderId}`,
-      `https://klikqris.com/api/pulse/sandbox/status/${orderId}`
-    ];
-
-    for (const url of endpoints) {
-      try {
-        const response = await fetch(url, {
-          method: 'GET',
-          headers: {
-            'id_merchant': MERCHANT_ID,
-            'x-api-key': API_KEY
-          }
-        });
-        const data = await response.json();
-        if (data && data.status) {
-          // Format respons KlikQRIS biasanya mengembalikan status di dalam data atau status boolean
-          const txStatus = data.data ? data.data.status : data.status;
-          if (txStatus === 'PAID' || txStatus === true) {
-            return res.status(200).json({ status: 'PAID' });
-          }
-        }
-      } catch (e) {
-        // lanjut coba endpoint berikutnya
+    const response = await fetch(`https://klikqris.com/api/pulse/status/${orderId}`, {
+      method: 'GET',
+      headers: {
+        'id_merchant': MERCHANT_ID,
+        'x-api-key': API_KEY
+      }
+    });
+    const result = await response.json();
+    
+    if (result && result.status && result.data) {
+      const txStatus = result.data.status;
+      if (txStatus === 'PAID') {
+        return res.status(200).json({ status: 'PAID' });
       }
     }
 

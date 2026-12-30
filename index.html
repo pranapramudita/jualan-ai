@@ -55,7 +55,7 @@
                 <span class="text-gray-500 line-through text-lg">Rp299.000</span>
                 <span class="text-4xl font-extrabold text-indigo-400">Rp1.000</span>
             </div>
-            <button onclick="openCheckout()" class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold rounded-xl shadow-lg transition transform active:scale-95">
+            <button onclick="openCheckout()" class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold rounded-xl shadow-lg transition transform active:scale-95 cursor-pointer">
                 Bayar Instan via QRIS (Rp1.000)
             </button>
             <p class="text-xs text-gray-500 mt-4">🔒 Aman & Otomatis: File langsung terunduh setelah pembayaran berhasil.</p>
@@ -65,7 +65,7 @@
     <!-- QRIS Modal -->
     <div id="qrisModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
         <div class="bg-dark-800 border border-dark-600 rounded-2xl max-w-md w-full p-6 text-center relative">
-            <button onclick="closeCheckout()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl">&times;</button>
+            <button onclick="closeCheckout()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl cursor-pointer">&times;</button>
             <h3 class="text-xl font-bold mb-2">Scan QRIS untuk Pembayaran</h3>
             <p id="orderIdText" class="text-xs text-indigo-400 mb-4"></p>
             
@@ -77,9 +77,9 @@
                 </div>
                 <p class="text-lg font-bold text-indigo-400 mb-2">Total: Rp1.000</p>
                 <p class="text-xs text-gray-400 mb-4">Scan pakai GoPay, OVO, Dana, ShopeePay, atau M-Banking apa pun.</p>
-                <div id="statusText" class="text-sm font-medium text-amber-400 animate-pulse">Menunggu pembayaran... (Scan QRIS di atas)</div>
-                <button onclick="simulateSuccess()" class="mt-4 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs rounded-lg">
-                    [Simulasi Lunas untuk Test Download]
+                <div id="statusText" class="text-sm font-medium text-amber-400 animate-pulse mb-4">Menunggu pembayaran... (Scan QRIS di atas)</div>
+                <button onclick="simulateSuccess()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg cursor-pointer">
+                    [Simulasi Lunas untuk Test Download PDF]
                 </button>
             </div>
         </div>
@@ -105,13 +105,14 @@
         let checkInterval = null;
 
         async function openCheckout() {
-            document.getElementById('qrisModal').classList.remove('hidden');
-            document.getElementById('qrisModal').classList.add('flex');
+            const modal = document.getElementById('qrisModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
             document.getElementById('loadingQR').classList.remove('hidden');
             document.getElementById('qrisContent').classList.add('hidden');
 
             try {
-                const res = await fetch('/api/create-order', { method: 'POST' });
+                const res = await fetch('/api/create-order', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
                 const data = await res.json();
                 
                 if (data.status && data.data) {
@@ -126,14 +127,15 @@
                     closeCheckout();
                 }
             } catch (err) {
-                alert('Terjadi kesalahan koneksi.');
+                alert('Terjadi kesalahan koneksi: ' + err.message);
                 closeCheckout();
             }
         }
 
         function closeCheckout() {
-            document.getElementById('qrisModal').classList.add('hidden');
-            document.getElementById('qrisModal').classList.remove('flex');
+            const modal = document.getElementById('qrisModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
             if (checkInterval) clearInterval(checkInterval);
         }
 
@@ -156,7 +158,7 @@
                         document.getElementById('successModal').classList.remove('hidden');
                         document.getElementById('successModal').classList.add('flex');
                     }
-                }
+                } catch (e) {}
             }, 3000);
         }
     </script>

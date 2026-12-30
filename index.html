@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UMKM Prompt Master Pack - 1,000+ AI Prompts Bisnis</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
                     colors: {
-                        dark: {
-                            900: '#09090b',
-                            800: '#121215',
-                            700: '#1c1c24',
-                            600: '#272733',
+                        brand: {
+                            orange: '#FF5722',
+                            dark: '#0F172A',
+                            card: '#F8FAFC',
+                            border: '#E2E8F0',
+                            accent: '#FFF1EE'
                         }
                     }
                 }
@@ -23,146 +27,154 @@
         }
     </script>
 </head>
-<body class="bg-dark-900 text-gray-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
-    <!-- Header -->
-    <header class="border-b border-white/5 bg-dark-900/80 backdrop-blur sticky top-0 z-50">
+<body class="bg-[#FAF9F5] text-brand-dark font-sans antialiased selection:bg-[#FF5722] selection:text-white">
+    <!-- Navbar -->
+    <header class="border-b border-gray-200/60 bg-[#FAF9F5]/90 backdrop-blur-md sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center font-bold text-lg shadow-lg shadow-indigo-500/25">U</div>
-                <span class="text-lg font-semibold tracking-tight text-white">UMKM Master AI</span>
+                <div class="w-10 h-10 rounded-2xl bg-brand-orange text-white flex items-center justify-center font-extrabold text-xl shadow-md shadow-brand-orange/20">U</div>
+                <span class="text-lg font-bold tracking-tight text-brand-dark">UMKM Master Land</span>
             </div>
-            <div class="text-xs text-gray-400 font-medium">
-                🚀 Solusi Growth Otomatis UMKM
-            </div>
+            <a href="#pricing" class="px-5 py-2.5 bg-brand-dark hover:bg-black text-white font-bold text-sm rounded-full transition shadow-sm">
+                Akses Instan Rp10rb
+            </a>
         </div>
     </header>
 
     <!-- Hero Section -->
     <main class="max-w-5xl mx-auto px-6 py-16">
-        <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
-            <!-- Left: Text & Hook -->
+        <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
             <div>
-                <div class="inline-flex items-center space-x-2 mb-6 px-4 py-2 bg-white/5 border border-white/10 rounded-full text-indigo-400 text-xs font-semibold tracking-wide uppercase">
-                    <span>🔥 Rahasia Jago Jualan Tanpa Tim & Agency Mahal</span>
+                <div class="inline-flex items-center space-x-2 mb-6 px-4 py-2 bg-brand-accent border border-brand-orange/20 rounded-full text-brand-orange text-xs font-bold tracking-wide">
+                    <span>🔥 RAHASIA OMSET 10X LIPAT UNTUK UMKM</span>
                 </div>
-                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 leading-[1.1]">
                     1,000 AI Prompts <br/>
-                    <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Spesialis Bisnis & E-Commerce</span>
+                    <span class="text-brand-orange underline decoration-wavy decoration-2">Paling Dicari Seller</span>
                 </h1>
-                <p class="text-base text-gray-400 mb-8 leading-relaxed">
-                    Ubah HP Anda jadi mesin penjualan 24 jam. Bikin copywriting iklan Meta/TikTok, balas chat pembeli rewel, dan susun konten viral dalam hitungan detik pakai ChatGPT & Claude.
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed font-medium">
+                    Bikin iklan TikTok/Meta, balas chat pembeli cerewet, dan susun strategi diskon instan tanpa perlu sewa agency mahal. Cukup copy-paste ke ChatGPT!
                 </p>
                 <div class="flex items-center space-x-4">
-                    <a href="#pricing" class="px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 transition-all text-center">
-                        Miliki E-Book Sekarang (Rp10.000)
+                    <a href="#pricing" class="px-8 py-4 bg-brand-orange hover:bg-[#E64A19] text-white font-extrabold rounded-2xl shadow-xl shadow-brand-orange/30 transition transform active:scale-95 text-center">
+                        Dapatkan E-Book Sekarang →
                     </a>
                 </div>
             </div>
 
-            <!-- Right: 3D Book Mockup -->
+            <!-- Visual Buku / Card Mockup -->
             <div class="flex justify-center">
-                <div class="w-72 sm:w-80 h-[420px] bg-gradient-to-tr from-indigo-950 via-slate-900 to-purple-950 border border-indigo-500/30 rounded-r-2xl rounded-l-md shadow-2xl shadow-indigo-500/20 p-8 flex flex-col justify-between relative transform perspective-1000 rotate-y-[-5deg] hover:rotate-y-0 transition-transform duration-500">
-                    <!-- Spine effect -->
-                    <div class="absolute left-0 top-0 bottom-0 w-4 bg-gradient-to-r from-black/60 to-transparent rounded-l-md"></div>
-                    
+                <div class="w-72 sm:w-80 h-[420px] bg-gradient-to-br from-brand-dark via-gray-900 to-black border-4 border-white/10 rounded-3xl shadow-2xl p-8 flex flex-col justify-between relative transform rotate-1 hover:rotate-0 transition-transform duration-300">
+                    <div class="absolute -top-3 right-6 bg-brand-orange text-white text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow">
+                        Bestseller v2.0
+                    </div>
                     <div>
-                        <span class="text-[10px] font-bold tracking-widest text-indigo-400 uppercase bg-indigo-500/10 px-3 py-1 rounded border border-indigo-500/20">MASTER PACK v2.0</span>
-                        <h2 class="text-3xl font-extrabold text-white mt-6 mb-2 leading-tight">UMKM AI PROMPTS</h2>
-                        <p class="text-xs text-gray-400">1,000+ Siap Pakai untuk Kuliner, Fashion, Skincare & Jasa.</p>
+                        <span class="text-xs font-bold text-brand-orange uppercase tracking-widest">E-COMMERCE EDITION</span>
+                        <h2 class="text-3xl font-extrabold text-white mt-4 mb-2">UMKM PROMPT PACK</h2>
+                        <p class="text-xs text-gray-400">1,000 Siap Pakai: Kuliner, Fashion, Skincare & Jasa.</p>
                     </div>
 
-                    <div class="space-y-4">
-                        <div class="h-0.5 w-full bg-gradient-to-r from-indigo-500 to-transparent"></div>
-                        <div class="flex justify-between items-center text-xs text-gray-400">
-                            <span>Format: PDF E-Book</span>
-                            <span class="text-indigo-400 font-bold">Instant Download</span>
+                    <div class="bg-white/5 border border-white/10 p-4 rounded-2xl backdrop-blur">
+                        <div class="flex justify-between items-center text-xs text-gray-300 mb-1">
+                            <span>Format File</span>
+                            <span class="text-brand-orange font-bold">PDF Master</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs text-gray-300">
+                            <span>Akses</span>
+                            <span class="text-white font-bold">Selamanya</span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 3-Step Hook Section -->
-        <div class="grid md:grid-cols-3 gap-6 mb-16">
-            <div class="bg-dark-800 border border-white/10 rounded-2xl p-6 relative">
-                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center font-bold text-lg mb-4">01</div>
-                <h3 class="text-white font-bold text-lg mb-2">Pilih Niche Bisnis Anda</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">Tersedia prompt khusus Kuliner, Fashion, Skincare, Jasa Digital, hingga Elektronik.</p>
+        <!-- 3-Step Interactive Cards (Lockerland Inspired Style) -->
+        <div class="mb-20">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <h2 class="text-3xl font-extrabold text-brand-dark mb-3">Cara Kerja Sangat Simpel</h2>
+                <p class="text-gray-600 text-sm font-medium">Hanya butuh 3 langkah mudah untuk mendongkrak penjualan toko online Anda hari ini.</p>
             </div>
-            <div class="bg-dark-800 border border-white/10 rounded-2xl p-6 relative">
-                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20 flex items-center justify-center font-bold text-lg mb-4">02</div>
-                <h3 class="text-white font-bold text-lg mb-2">Salin & Tempel ke AI</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">Tinggal copy prompt siap pakai dari PDF, masukkan ke ChatGPT atau Claude tanpa pusing mikir kata-kata.</p>
-            </div>
-            <div class="bg-dark-800 border border-white/10 rounded-2xl p-6 relative">
-                <div class="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-400 border border-pink-500/20 flex items-center justify-center font-bold text-lg mb-4">03</div>
-                <h3 class="text-white font-bold text-lg mb-2">Omset Melejit, Waktu Hemat</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">Iklan langsung jadi, closingan lancar, dan Anda punya sisa waktu untuk urus produksi.</p>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white border-2 border-brand-border rounded-3xl p-8 shadow-sm hover:shadow-md transition relative group">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-accent text-brand-orange flex items-center justify-center font-extrabold text-xl mb-6">1</div>
+                    <h3 class="text-brand-dark font-bold text-xl mb-3">Pilih Niche Bisnis</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Buka PDF, lalu pilih kategori prompt yang sesuai dengan produk Anda (Kuliner, Fashion, Skincare, dll).</p>
+                </div>
+                <div class="bg-white border-2 border-brand-border rounded-3xl p-8 shadow-sm hover:shadow-md transition relative group">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-accent text-brand-orange flex items-center justify-center font-extrabold text-xl mb-6">2</div>
+                    <h3 class="text-brand-dark font-bold text-xl mb-3">Salin & Tempel (AI)</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Copy prompt siap pakai dari dalam dokumen, lalu paste langsung ke ChatGPT, Claude, atau Gemini.</p>
+                </div>
+                <div class="bg-white border-2 border-brand-border rounded-3xl p-8 shadow-sm hover:shadow-md transition relative group">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-accent text-brand-orange flex items-center justify-center font-extrabold text-xl mb-6">3</div>
+                    <h3 class="text-brand-dark font-bold text-xl mb-3">Omset Melejit</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Hasil copywriting, skrip iklan, dan balasan chat siap pakai dalam detik untuk melipatgandakan penjualan.</p>
+                </div>
             </div>
         </div>
 
         <!-- Pricing Card -->
-        <div id="pricing" class="bg-dark-800 border border-white/10 rounded-2xl p-8 sm:p-10 max-w-lg mx-auto shadow-2xl relative overflow-hidden text-left">
-            <div class="absolute top-0 right-0 bg-gradient-to-l from-indigo-600 to-purple-600 text-white text-[10px] font-bold px-4 py-1.5 rounded-bl-2xl tracking-wider uppercase shadow-md">
+        <div id="pricing" class="bg-white border-2 border-brand-border rounded-3xl p-8 sm:p-12 max-w-xl mx-auto shadow-xl relative overflow-hidden text-left">
+            <div class="absolute top-0 right-0 bg-brand-orange text-white text-xs font-extrabold px-5 py-2 rounded-bl-3xl tracking-wider uppercase shadow">
                 Akses Instan
             </div>
             
-            <h3 class="text-2xl font-bold text-white mb-1">UMKM Prompt Master Pack</h3>
-            <p class="text-gray-400 text-sm mb-8">Akses file PDF lengkap berisi 1,000 prompt terstruktur niche bisnis.</p>
+            <h3 class="text-3xl font-extrabold text-brand-dark mb-2">UMKM Prompt Master Pack</h3>
+            <p class="text-gray-600 text-sm mb-8 font-medium">Akses file PDF lengkap berisi 1,000 prompt terstruktur niche bisnis.</p>
             
-            <div class="flex items-baseline space-x-3 mb-8 pb-8 border-b border-white/10">
-                <span class="text-gray-500 line-through text-base font-medium">Rp199.000</span>
-                <span class="text-4xl sm:text-5xl font-extrabold text-white">Rp10.000</span>
-                <span class="text-xs text-indigo-400 font-semibold px-2 py-1 bg-indigo-500/10 rounded">Hemat 95%</span>
+            <div class="flex items-baseline space-x-3 mb-8 pb-8 border-b border-gray-100">
+                <span class="text-gray-400 line-through text-lg font-bold">Rp199.000</span>
+                <span class="text-5xl font-extrabold text-brand-dark">Rp10.000</span>
+                <span class="text-xs text-brand-orange font-bold px-2.5 py-1 bg-brand-accent rounded-full">Hemat 95%</span>
             </div>
 
-            <div class="space-y-3.5 mb-8 text-sm text-gray-300">
+            <div class="space-y-4 mb-10 text-sm text-gray-700 font-medium">
                 <div class="flex items-center space-x-3">
-                    <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">✓</div>
                     <span>1,000 Prompt Unik & Spesifik (Kuliner, Fashion, Skincare, dll)</span>
                 </div>
                 <div class="flex items-center space-x-3">
-                    <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">✓</div>
                     <span>Panduan Lengkap Cara Pakai & Optimasi AI untuk Pemula</span>
                 </div>
                 <div class="flex items-center space-x-3">
-                    <svg class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold">✓</div>
                     <span>Unduh File PDF Instant & Garansi Akses Selamanya</span>
                 </div>
             </div>
 
-            <button onclick="openCheckout()" class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/25 transition-all duration-200 transform active:scale-[0.98] cursor-pointer text-center">
-                Dapatkan Akses Instant (Rp10.000)
+            <button onclick="openCheckout()" class="w-full py-5 bg-brand-orange hover:bg-[#E64A19] text-white font-extrabold rounded-2xl shadow-xl shadow-brand-orange/30 transition-all transform active:scale-[0.98] cursor-pointer text-center text-base">
+                Beli Sekarang & Download PDF (Rp10.000)
             </button>
-            <p class="text-[11px] text-center text-gray-500 mt-4">🔒 Pembayaran aman via QRIS semua m-banking & e-wallet.</p>
+            <p class="text-xs text-center text-gray-500 mt-5">🔒 Pembayaran aman via QRIS semua m-banking & e-wallet.</p>
         </div>
     </main>
 
     <!-- Checkout Modal -->
-    <div id="qrisModal" class="fixed inset-0 bg-black/60 backdrop-blur-md hidden items-center justify-center z-50 p-4 transition-opacity duration-300">
-        <div class="bg-dark-800 border border-white/10 rounded-2xl max-w-sm w-full p-6 text-center relative shadow-2xl transform transition-all">
-            <button onclick="closeCheckout()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg w-8 h-8 rounded-full bg-white/5 flex items-center justify-center transition cursor-pointer">&times;</button>
+    <div id="qrisModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4 transition-opacity duration-300">
+        <div class="bg-white border border-gray-200 rounded-3xl max-w-sm w-full p-8 text-center relative shadow-2xl transform transition-all">
+            <button onclick="closeCheckout()" class="absolute top-4 right-4 text-gray-400 hover:text-black text-lg w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center transition cursor-pointer">&times;</button>
             
             <div class="mb-4">
-                <span class="text-xs font-semibold px-3 py-1 bg-indigo-500/10 text-indigo-400 rounded-full border border-indigo-500/20">Scan QRIS</span>
-                <h3 class="text-lg font-bold text-white mt-2">Selesaikan Pembayaran</h3>
-                <p id="orderIdText" class="text-[11px] text-gray-400 font-mono mt-0.5"></p>
+                <span class="text-xs font-bold px-3 py-1 bg-brand-accent text-brand-orange rounded-full">QRIS Instant Payment</span>
+                <h3 class="text-xl font-extrabold text-brand-dark mt-2">Scan untuk Membayar</h3>
+                <p id="orderIdText" class="text-xs text-gray-500 font-mono mt-1"></p>
             </div>
             
-            <div id="loadingQR" class="py-12 text-gray-400 text-sm flex flex-col items-center justify-center space-y-3">
-                <div class="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+            <div id="loadingQR" class="py-12 text-gray-500 text-sm flex flex-col items-center justify-center space-y-3">
+                <div class="w-6 h-6 border-2 border-brand-orange border-t-transparent rounded-full animate-spin"></div>
                 <span>Membuat QRIS instan...</span>
             </div>
             
             <div id="qrisContent" class="hidden">
-                <div class="bg-white p-3 rounded-xl inline-block mb-3 shadow-inner">
+                <div class="bg-gray-50 p-4 rounded-2xl inline-block mb-4 border border-gray-200">
                     <img id="qrisImg" src="" alt="QRIS" class="w-52 h-52 object-contain mx-auto"/>
                 </div>
-                <div class="text-base font-extrabold text-white mb-1">Rp10.000</div>
-                <p class="text-xs text-gray-400 mb-4">Buka GoPay, OVO, Dana, BCA, atau m-banking lain untuk scan.</p>
+                <div class="text-xl font-extrabold text-brand-dark mb-1">Rp10.000</div>
+                <p class="text-xs text-gray-500 mb-6">Buka GoPay, OVO, Dana, BCA, atau m-banking lain untuk scan.</p>
                 
-                <div id="statusText" class="text-xs font-medium text-amber-400 bg-amber-500/10 border border-amber-500/20 py-2 rounded-lg flex items-center justify-center space-x-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+                <div id="statusText" class="text-xs font-bold text-amber-600 bg-amber-50 border border-amber-200 py-2.5 rounded-xl flex items-center justify-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
                     <span>Menunggu pembayaran otomatis...</span>
                 </div>
             </div>
@@ -170,18 +182,18 @@
     </div>
 
     <!-- Success Modal -->
-    <div id="successModal" class="fixed inset-0 bg-black/60 backdrop-blur-md hidden items-center justify-center z-50 p-4">
-        <div class="bg-dark-800 border border-white/10 rounded-2xl max-w-sm w-full p-8 text-center shadow-2xl">
-            <div class="w-14 h-14 bg-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 border border-emerald-500/30">✓</div>
-            <h3 class="text-xl font-bold text-white mb-1">Pembayaran Berhasil!</h3>
-            <p class="text-gray-400 text-xs mb-6">Sistem berhasil memverifikasi pembayaran Anda. File PDF 1,000 Prompts siap diunduh.</p>
-            <a href="/api/download" class="block w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold rounded-xl shadow-lg shadow-emerald-500/25 transition text-sm">
-                Unduh PDF (1,000 Prompts)
+    <div id="successModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white border border-gray-200 rounded-3xl max-w-sm w-full p-8 text-center shadow-2xl">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 font-bold">✓</div>
+            <h3 class="text-2xl font-extrabold text-brand-dark mb-2">Pembayaran Berhasil!</h3>
+            <p class="text-gray-600 text-xs mb-8 leading-relaxed">Sistem berhasil memverifikasi pembayaran Anda. File PDF 1,000 Prompts siap diunduh.</p>
+            <a href="/api/download" class="block w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow-lg shadow-emerald-600/30 transition text-sm">
+                Unduh PDF Sekarang (1,000 Prompts)
             </a>
         </div>
     </div>
 
-    <footer class="text-center py-10 text-xs text-gray-600 border-t border-white/5">
+    <footer class="text-center py-12 text-xs text-gray-500 border-t border-gray-200/60 font-medium">
         &copy; 2026 UMKM Master AI. All rights reserved.
     </footer>
 
@@ -224,10 +236,10 @@
         }
 
         function startPolling(orderId) {
-            if (checkIdentity = checkInterval) clearInterval(checkInterval);
+            if (checkInterval) clearInterval(checkInterval);
             checkInterval = setInterval(async () => {
                 try {
-                    const res = await fetch(`/api/status/check?order_id=${orderId}`);
+                    const res = namespaceCheck = await fetch(`/api/status/check?order_id=${orderId}`);
                     const data = await res.json();
                     if (data.status === 'PAID') {
                         clearInterval(checkInterval);

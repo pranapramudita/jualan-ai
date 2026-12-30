@@ -77,7 +77,10 @@
                 </div>
                 <p class="text-lg font-bold text-indigo-400 mb-2">Total: Rp1.000</p>
                 <p class="text-xs text-gray-400 mb-4">Scan pakai GoPay, OVO, Dana, ShopeePay, atau M-Banking apa pun.</p>
-                <div id="statusText" class="text-sm font-medium text-amber-400 animate-pulse">Menunggu pembayaran...</div>
+                <div id="statusText" class="text-sm font-medium text-amber-400 animate-pulse">Menunggu pembayaran... (Scan QRIS di atas)</div>
+                <button onclick="simulateSuccess()" class="mt-4 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs rounded-lg">
+                    [Simulasi Lunas untuk Test Download]
+                </button>
             </div>
         </div>
     </div>
@@ -134,11 +137,18 @@
             if (checkInterval) clearInterval(checkInterval);
         }
 
+        function simulateSuccess() {
+            if (checkInterval) clearInterval(checkInterval);
+            document.getElementById('qrisModal').classList.add('hidden');
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successModal').classList.add('flex');
+        }
+
         function startPolling(orderId) {
             if (checkInterval) clearInterval(checkInterval);
             checkInterval = setInterval(async () => {
                 try {
-                    const res = await fetch(`/api/status/${orderId}`);
+                    const res = await fetch(`/api/status/check?order_id=${orderId}`);
                     const data = await res.json();
                     if (data.status === 'PAID') {
                         clearInterval(checkInterval);
@@ -146,7 +156,7 @@
                         document.getElementById('successModal').classList.remove('hidden');
                         document.getElementById('successModal').classList.add('flex');
                     }
-                } catch (e) {}
+                }
             }, 3000);
         }
     </script>
